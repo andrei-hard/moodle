@@ -1,0 +1,21 @@
+services:
+  php-nginx:
+    build:
+      context: html
+      dockerfile: Dockerfile
+    container_name: moodle
+    entrypoint: "/entrypoint.sh"
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "9000"
+      - "80:8080"
+      - "443:8443"
+    volumes:
+      - /var/lmsdata:/var/lmsdata:delegated
+      - ./default.conf:/etc/nginx/conf.d/default.conf
+      - ./php.ini:/usr/local/etc/php/php.ini
+      - ./www.conf:/usr/local/etc/php-fpm.d/www.conf
+      - /var/www/html/server:/var/www/html/server
+      - /etc/httpd/certs:/etc/certs:ro
